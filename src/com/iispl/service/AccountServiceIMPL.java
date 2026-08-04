@@ -8,6 +8,7 @@ import java.util.Map;
 import com.iispl.model.Account;
 import com.iispl.repository.AccountRepository;
 import com.iispl.accountValidation.*;
+import com.iispl.exception.AccountNotFoundException;
 
 public class AccountServiceIMPL implements AccountService {
 
@@ -36,7 +37,7 @@ public class AccountServiceIMPL implements AccountService {
 
         } else {
         	
-            System.out.println("Account not found.");
+            throw new AccountNotFoundException();
         }
     }
 
@@ -49,7 +50,8 @@ public class AccountServiceIMPL implements AccountService {
             account.setAccountBalance(newBalance);
             System.out.println("Balance updated successfully.");
         } else {
-            System.out.println("Account not found.");
+            throw new AccountNotFoundException();
+
         }
     }
 
@@ -62,7 +64,8 @@ public class AccountServiceIMPL implements AccountService {
             AccountRepository.deleteAccount(accountNumber);
             System.out.println("Account deleted successfully.");
         } else {
-            System.out.println("Account not found.");
+            throw new AccountNotFoundException();
+
         }
     }
 
