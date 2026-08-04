@@ -9,6 +9,7 @@ import com.iispl.model.Account;
 import com.iispl.repository.AccountRepository;
 import com.iispl.accountValidation.*;
 import com.iispl.exception.AccountNotFoundException;
+import com.iispl.exception.InvalidBalanceException;
 
 public class AccountServiceIMPL implements AccountService {
 
@@ -30,9 +31,25 @@ public class AccountServiceIMPL implements AccountService {
 	}
 
 	@Override
-	public void updateBalance(String accountNumber, BigDecimal newBalance) {
-		// TODO Auto-generated method stub
+	public void updateBalance(String accountNumber, BigDecimal newBalance) 
+			throws InvalidBalanceException, AccountNotFoundException
+	{
+		Account account=AccountRepository.searchAccount(accountNumber);
+		if (newBalance == null || newBalance.compareTo(BigDecimal.ZERO) < 0) {
+			
+		    throw new InvalidBalanceException();
+		}
 		
+		if(account==null)
+		{
+				throw new AccountNotFoundException();
+		}
+		else {
+				account.setAccountBalance(newBalance);
+				System.out.println("Balance updated."
+						+ "New Balance is: "+newBalance);
+		}
+				
 	}
 
 	@Override
@@ -43,7 +60,7 @@ public class AccountServiceIMPL implements AccountService {
 
 	@Override
 	public void displayAllAccounts() {
-		// TODO Auto-generated method stub
+		
 		
 	}
 
