@@ -52,6 +52,10 @@ public class AccountRepository {
     public static void deleteAccount(String accountNumber) {
         accountMap.remove(accountNumber);
     }
+	public static Account searchAccount(String accountNumber) {
+		// TODO Auto-generated method stub
+		return accountMap.get(accountNumber);
+	}
     
 
 
