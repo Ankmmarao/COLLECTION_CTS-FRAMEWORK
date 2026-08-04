@@ -48,6 +48,11 @@ public class AccountRepository {
                 new Account("1001001010", new BigDecimal("6000"),
                         AccountStatus.BLOCKED, "Hyderabad", "IDIB0010123"));
     }
+    //delete Account
+    public static void deleteAccount(String accountNumber) {
+        accountMap.remove(accountNumber);
+    }
+    
 
 
 }
