@@ -53,6 +53,10 @@ public class AccountRepository {
         accountMap.remove(accountNumber);
     }
     
+	public static Map<String, Account> getAccountMap() {
+		return accountMap;
+	}
+    
 
 
 }
