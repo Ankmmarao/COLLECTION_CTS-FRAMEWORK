@@ -15,6 +15,7 @@ import com.iispl.accountValidation.AccountNumberValidation;
 import com.iispl.accountValidation.AccountStatusValidation;
 import com.iispl.accountValidation.AccountValidationRule;
 import com.iispl.enums.AccountValidationEnum;
+import com.iispl.enums.ChequeStatus;
 import com.iispl.enums.ChequeValidationEnum;
 import com.iispl.exception.AccountNotFoundException;
 import com.iispl.model.Account;
@@ -62,6 +63,7 @@ public class ChequeServiceIMPL implements ChequeService {
 			for (ChequeValidationRule rule : chequeValidations) {
 				ChequeValidationEnum reason = rule.valid(cheque);
 				if (reason != ChequeValidationEnum.VALIDATION_SUCCESS) {
+					cheque.setChequeStatus(ChequeStatus.REJECTED);
 					System.out.println("Cheque " + cheque.getChequeNumber() + " failed validation: " + reason);
 					isValid = false;
 					break;
@@ -75,6 +77,7 @@ public class ChequeServiceIMPL implements ChequeService {
 			for (AccountValidationRule rule : accountValidations) {
 				AccountValidationEnum reason = rule.valid(account);
 				if (reason != AccountValidationEnum.VALIDATION_SUCCESS) {
+					cheque.setChequeStatus(ChequeStatus.REJECTED);
 					System.out.println("Cheque " + cheque.getChequeNumber() + " failed account validation: " + reason);
 					isValid = false;
 					break;
@@ -85,6 +88,7 @@ public class ChequeServiceIMPL implements ChequeService {
 				continue;
 			}
 
+			cheque.setChequeStatus(ChequeStatus.PROCESSDED);
 			processedCheque.add(cheque.getChequeNumber());
 		}
 
