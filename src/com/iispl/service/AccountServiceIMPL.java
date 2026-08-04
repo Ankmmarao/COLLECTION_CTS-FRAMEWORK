@@ -52,15 +52,27 @@ public class AccountServiceIMPL implements AccountService {
 				
 	}
 
-	@Override
-	public void deleteAccount(String accountNumber) {
-		// TODO Auto-generated method stub
-	}
+	 @Override
+	    public void deleteAccount(String accountNumber) {
+	        if (accountNumber != null) {
+	            AccountRepository.deleteAccount(accountNumber);
+	            System.out.println("Account deleted successfully.");
+	        } else {
+	            System.out.println("Account not found.");
+	        }
+	    }
+	 @Override
+	    public void displayAllAccounts() {
 
-	@Override
-	public void displayAllAccounts() {
-		
-		
-	}
+	        for (Map.Entry<String, Account> entry : AccountRepository.getAccountMap().entrySet()) {
+
+	            Account account = entry.getValue();
+
+	            System.out.println("--------------------------------");
+	            System.out.println("Account Number : " + account.getAccountNumber());
+	            System.out.println("Balance        : " + account.getAccountBalance());
+	            System.out.println("Status         : " + account.getAccountStatus());
+	        }
+	    }
 
 } 

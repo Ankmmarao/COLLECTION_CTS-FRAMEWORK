@@ -29,7 +29,7 @@ public class ChequeServiceIMPL implements ChequeService {
 
 	Map<String, Account> accountListMap = AccountRepository.getAccountMap();
 
-	Set<String> processedCheque = new HashSet<>();
+	Set<Cheque> processedCheque = new HashSet<>();
 
 	static List<ChequeValidationRule> chequeValidations = new ArrayList<>();
 
@@ -91,7 +91,7 @@ public class ChequeServiceIMPL implements ChequeService {
 			}
 
 			cheque.setChequeStatus(ChequeStatus.PROCESSDED);
-			processedCheque.add(cheque.getChequeNumber());
+			processedCheque.add(cheque);
 		}
 
 	}
