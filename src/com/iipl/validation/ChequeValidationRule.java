@@ -6,4 +6,5 @@ import com.iispl.model.Cheque;
 public interface ChequeValidationRule {
 	
    public ChequeValidationEnum valid(Cheque cheque);
+   
 }

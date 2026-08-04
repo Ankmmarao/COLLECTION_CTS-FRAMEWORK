@@ -4,5 +4,4 @@ public enum AccountStatus {
     BLOCKED,
     ACTIVE,
     INACTIVE
-    
 }

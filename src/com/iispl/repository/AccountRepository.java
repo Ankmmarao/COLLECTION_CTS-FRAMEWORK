@@ -49,13 +49,5 @@ public class AccountRepository {
                         AccountStatus.BLOCKED, "Hyderabad", "IDIB0010123"));
     }
 
-	public static Map<String, Account> getAccountMap() {
-		return accountMap;
-	}
 
-	public void setAccountMap(Map<String, Account> accountMap) {
-		this.accountMap = accountMap;
-	}
-
-    
 }
