@@ -36,6 +36,7 @@ public class AccountServiceIMPL implements AccountService {
 	{
 		Account account=AccountRepository.searchAccount(accountNumber);
 		if (newBalance == null || newBalance.compareTo(BigDecimal.ZERO) < 0) {
+			
 		    throw new InvalidBalanceException();
 		}
 		
