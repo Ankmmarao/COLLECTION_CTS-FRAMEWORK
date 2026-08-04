@@ -1,9 +1,12 @@
 package com.iispl.service;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.TreeSet;
-
+import com.iipl.validation.*;
 import com.iispl.model.Account;
 import com.iispl.model.Cheque;
 import com.iispl.repository.AccountRepository;
@@ -14,6 +17,8 @@ public class ChequeServiceIMPL implements ChequeService {
     Map<String,Account> accountMap=AccountRepository.getAccountMap();
     HashSet<Cheque> processedCheque=new HashSet<>();
     TreeSet<Cheque> priorityCheque=new TreeSet<>();
+    HashMap<String,Integer> branchReports=new HashMap<>();
+    List<ChequeValidationRule> validations=new ArrayList<>();
 	@Override
 	public void getAllCheques() {
 
@@ -24,6 +29,11 @@ public class ChequeServiceIMPL implements ChequeService {
 	}
 	
 	public void processedCheques() {
+		
+		
+		validations.add(new ChequeNumberValidation());
+		validations.add(new ChequeDateValidation());
+		   
 		
 	}
 
