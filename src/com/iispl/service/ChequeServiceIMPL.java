@@ -14,7 +14,7 @@ import com.iispl.repository.ChequeRepository;
 
 public class ChequeServiceIMPL implements ChequeService {
     Map<String, Cheque> chequeMap = ChequeRepository.getChequemap();
-    Map<String,Account> accountMap=AccountRepository.getAccountMap();
+    Map<String,Account> accountMap=AccountRepository.getAllAccounts();
     HashSet<Cheque> processedCheque=new HashSet<>();
     TreeSet<Cheque> priorityCheque=new TreeSet<>();
     HashMap<String,Integer> branchReports=new HashMap<>();
@@ -45,6 +45,17 @@ public class ChequeServiceIMPL implements ChequeService {
 				System.out.println(cheque.toString());
 			}
 		});
+		
+		
+	}
+
+	@Override
+	public void deleteCheque(String ChequeNumber) {
+		// TODO Auto-generated method stub
+		
+		
+		
+		
 		
 		
 	}

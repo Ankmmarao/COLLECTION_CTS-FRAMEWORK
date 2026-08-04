@@ -8,14 +8,23 @@ public class AccountStatusValidation implements AccountValidationRule {
 
 	@Override
 	public AccountValidationEnum valid(Account account) {
-		if(account.getAccountStatus()==AccountStatus.BLOCKED)
+		if(!isAccountStatusPresent(account.getAccountStatus())) {
+			return AccountValidationEnum.INVALID_ACCOUNT_STATUS;
+		}
+		else if(account.getAccountStatus()==AccountStatus.BLOCKED)
 		{
 			return AccountValidationEnum.ACCOUNT_BLOCKED;
 		}
 		else if(account.getAccountStatus()==AccountStatus.INACTIVE ) {
 			return AccountValidationEnum.ACCOUNT_INACTIVE;
 		}
-		return VALIDATION_SUCCESS;
+
+		return AccountValidationEnum.VALIDATION_SUCCESS;
+	}
+
+	private boolean isAccountStatusPresent(AccountStatus accountStatus) {
+		return accountStatus!=null ;
+
 	}
 
 }
