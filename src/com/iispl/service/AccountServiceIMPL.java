@@ -15,6 +15,17 @@ public class AccountServiceIMPL implements AccountService {
 	@Override
 	public void searchAccount(String accountNumber) {
 		// TODO Auto-generated method stub
+		Account account = AccountRepository.searchAccount(accountNumber);
+		if(account == null) {
+			throw new AccountNotFoundException();
+		}else {
+			System.out.println("Account Number : " + account.getAccountNumber()+"\n"+
+					"Balance        : " + account.getAccountBalance()+"\n"+
+					"Status         : " + account.getAccountStatus()+"\n"+
+					"Branch Name    : "+account.getBranchName()+"\n"+
+					"IFSC code      : "+account.getIfscCode());
+         
+        }
 		
 	}
 
