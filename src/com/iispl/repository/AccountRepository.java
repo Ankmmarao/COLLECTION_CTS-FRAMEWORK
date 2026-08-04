@@ -11,12 +11,9 @@ public class AccountRepository {
 
     private static Map<String, Account> accountMap = new HashMap<>();
 
-    // Static data
-    static {
+    public AccountRepository() {
 
-        accountMap.put("1001001001",
-                new Account("1001001001", new BigDecimal("50000"),
-                        AccountStatus.ACTIVE, "Hyderabad", "SBIN0001234"));
+        accountMap.put("1001001001",new Account("1001001001", new BigDecimal("50000"),AccountStatus.ACTIVE, "Hyderabad", "SBIN0001234"));
 
         accountMap.put("1001001002",
                 new Account("1001001002", new BigDecimal("75000"),
@@ -38,10 +35,7 @@ public class AccountRepository {
                 new Account("1001001006", new BigDecimal("95000"),
                         AccountStatus.ACTIVE, "Delhi", "PUNB0006789"));
 
-        accountMap.put("1001001007",
-                new Account("1001001007", new BigDecimal("35000"),
-                        AccountStatus.ACTIVE, "Kolkata", "UBIN0007890"));
-
+        
         accountMap.put("1001001008",
                 new Account("1001001008", new BigDecimal("125000"),
                         AccountStatus.ACTIVE, "Vijayawada", "CNRB0008901"));
@@ -55,27 +49,13 @@ public class AccountRepository {
                         AccountStatus.BLOCKED, "Hyderabad", "IDIB0010123"));
     }
 
-  
-    public static void addAccount(Account account) {
-        accountMap.put(account.getAccountNumber(), account);
-    }
+	public static Map<String, Account> getAccountMap() {
+		return accountMap;
+	}
 
-   
-    public static Account searchAccount(String accountNumber) {
-        return accountMap.get(accountNumber);
-    }
+	public void setAccountMap(Map<String, Account> accountMap) {
+		this.accountMap = accountMap;
+	}
 
-  
-    public static void updateAccount(Account account) {
-        accountMap.put(account.getAccountNumber(), account);
-    }
-
-  
-    public static void deleteAccount(String accountNumber) {
-        accountMap.remove(accountNumber);
-    }
-
-        public static Map<String, Account> getAllAccounts() {
-        return accountMap;
-    }
+    
 }
