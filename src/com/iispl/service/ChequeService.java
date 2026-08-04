@@ -6,4 +6,5 @@ public interface ChequeService {
   
 	void processedCheques();
 	
+    void branchReport();
 }

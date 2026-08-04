@@ -19,6 +19,9 @@ import com.iispl.enums.ChequeStatus;
 import com.iispl.enums.ChequeValidationEnum;
 import com.iispl.exception.AccountNotFoundException;
 import com.iispl.model.Account;
+import java.util.HashMap;
+import java.util.Map;
+
 import com.iispl.model.Cheque;
 import com.iispl.repository.AccountRepository;
 import com.iispl.repository.ChequeRepository;
@@ -30,6 +33,8 @@ public class ChequeServiceIMPL implements ChequeService {
 	Map<String, Account> accountListMap = AccountRepository.getAccountMap();
 
 	Set<Cheque> processedCheque = new HashSet<>();
+	
+	Map<String, Integer> branchReportMap=new HashMap<>();
 
 	static List<ChequeValidationRule> chequeValidations = new ArrayList<>();
 
@@ -96,4 +101,21 @@ public class ChequeServiceIMPL implements ChequeService {
 
 	}
 
+	@Override
+	public void branchReport() {
+		// TODO Auto-generated method stub
+		for(Cheque cheque:processedCheque) {
+			String bankName = cheque.getPresentingBankName();
+			branchReportMap.put(bankName, branchReportMap.getOrDefault(bankName, 0)+1);
+		}
+		
+		System.out.println("/-------*********----------/");
+		System.out.printf("%-20s %s%n", "Bank Name", "Processed Cheques");
+		for(Map.Entry<String, Integer> branch : branchReportMap.entrySet()) {
+			System.out.printf("%-20s %d%n",
+		            branch.getKey(),
+		            branch.getValue());
+		}
+	}
+  
 }
