@@ -8,12 +8,24 @@ import java.util.Map;
 import com.iispl.model.Account;
 import com.iispl.repository.AccountRepository;
 import com.iispl.accountValidation.*;
+import com.iispl.exception.AccountNotFoundException;
 
 public class AccountServiceIMPL implements AccountService {
 
 	@Override
 	public void searchAccount(String accountNumber) {
 		// TODO Auto-generated method stub
+		Account account = AccountRepository.searchAccount(accountNumber);
+		if(account == null) {
+			throw new AccountNotFoundException();
+		}else {
+			System.out.println("Account Number : " + account.getAccountNumber()+"\n"+
+					"Balance        : " + account.getAccountBalance()+"\n"+
+					"Status         : " + account.getAccountStatus()+"\n"+
+					"Branch Name    : "+account.getBranchName()+"\n"+
+					"IFSC code      : "+account.getIfscCode());
+         
+        }
 		
 	}
 
