@@ -31,7 +31,20 @@ public class AccountServiceIMPL implements AccountService {
 
 	@Override
 	public void updateBalance(String accountNumber, BigDecimal newBalance) {
-		// TODO Auto-generated method stub
+		Account account=AccountRepository.searchAccount(accountNumber);
+		
+		try {
+			if(account!=null)
+		
+			{
+				account.setAccountBalance(newBalance);
+				System.out.println("Balance updated."
+						+ "New Balance is: "+newBalance);
+			}
+		}catch( AccountNotFoundException  e)
+		{
+			e.printStackTrace();
+		}
 		
 	}
 
