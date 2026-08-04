@@ -33,6 +33,8 @@ public class ChequeServiceIMPL implements ChequeService {
 	Map<String, Account> accountListMap = AccountRepository.getAccountMap();
 
 	Set<Cheque> processedCheque = new HashSet<>();
+	
+	Map<String, Integer> branchReportMap=new HashMap<>();
 
 	static List<ChequeValidationRule> chequeValidations = new ArrayList<>();
 
@@ -99,7 +101,6 @@ public class ChequeServiceIMPL implements ChequeService {
 
 	}
 
-	Map<String, Integer> branchReportMap=new HashMap<>();
 	@Override
 	public void branchReport() {
 		// TODO Auto-generated method stub
