@@ -9,13 +9,11 @@ import com.iispl.model.Account;
 
 public class AccountRepository {
 
-    private Map<String, Account> accountMap = new HashMap<>();
+    private static Map<String, Account> accountMap = new HashMap<>();
 
     public AccountRepository() {
 
-        accountMap.put("1001001001",
-                new Account("1001001001", new BigDecimal("50000"),
-                        AccountStatus.ACTIVE, "Hyderabad", "SBIN0001234"));
+        accountMap.put("1001001001",new Account("1001001001", new BigDecimal("50000"),AccountStatus.ACTIVE, "Hyderabad", "SBIN0001234"));
 
         accountMap.put("1001001002",
                 new Account("1001001002", new BigDecimal("75000"),
@@ -51,7 +49,13 @@ public class AccountRepository {
                         AccountStatus.BLOCKED, "Hyderabad", "IDIB0010123"));
     }
 
-    public Map<String, Account> getAccountMap() {
-        return accountMap;
-    }
+	public static Map<String, Account> getAccountMap() {
+		return accountMap;
+	}
+
+	public void setAccountMap(Map<String, Account> accountMap) {
+		this.accountMap = accountMap;
+	}
+
+    
 }

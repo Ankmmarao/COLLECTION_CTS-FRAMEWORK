@@ -15,7 +15,7 @@ public class Cheque {
     private ChequeStatus chequeStatus;
 
 	public Cheque(String chequeNumber, BigDecimal chequeAmount, LocalDate chequeDate, String accountNumber,
-			String presentingBankName, ChequeStatus chequeStatus) {
+			String presentingBankName) {
 		super();
 		this.chequeNumber = chequeNumber;
 		this.chequeAmount = chequeAmount;
@@ -71,6 +71,13 @@ public class Cheque {
 
 	public void setChequeStatus(ChequeStatus chequeStatus) {
 		this.chequeStatus = chequeStatus;
+	}
+
+	@Override
+	public String toString() {
+		return "Cheque [chequeNumber=" + chequeNumber + ", chequeAmount=" + chequeAmount + ", chequeDate=" + chequeDate
+				+ ", accountNumber=" + accountNumber + ", presentingBankName=" + presentingBankName + ", chequeStatus="
+				+ chequeStatus + "]";
 	}
     
     
