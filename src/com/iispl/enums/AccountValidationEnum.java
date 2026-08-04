@@ -1,0 +1,9 @@
+package com.iispl.enums;
+
+public enum AccountValidationEnum {
+	ACCOUNT_NOT_FOUND,
+	INVALID_ACCOUNT_NUMBER,
+	INVALID_BRANCH_NAME,
+	INVALID_IFSC_CODE,
+	ACCOUNT_INACTIVE
+}
