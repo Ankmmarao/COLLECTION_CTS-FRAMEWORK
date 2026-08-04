@@ -59,6 +59,10 @@ public class AccountRepository {
 		return accountMap.get(accountNumber);
 	}
     
+	public static Map<String, Account> getAccountMap() {
+		return accountMap;
+	}
+    
 
 
 }
