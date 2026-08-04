@@ -18,29 +18,5 @@ import com.iispl.repository.AccountRepository;
 import com.iispl.repository.ChequeRepository;
 
 public class ChequeServiceIMPL implements ChequeService {
-
-	@Override
-	public void searchAccount(String accountNumber) {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	public void updateBalance(String accountNumber, BigDecimal newBalance) {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	public void deleteAccount(String accountNumber) {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	public void displayAllAccounts() {
-		// TODO Auto-generated method stub
-		
-	}
   
 }
