@@ -27,4 +27,17 @@ public class ChequeServiceIMPL implements ChequeService {
 		
 	}
 
+	@Override
+	public void searchCheque(String chequeNumber) {
+		processedCheque.forEach(cheque ->{
+			if(cheque.equals(chequeNumber))
+			{
+				System.out.println(cheque.toString());
+			}
+		});
+		
+		
+	}
+	
+
 }
