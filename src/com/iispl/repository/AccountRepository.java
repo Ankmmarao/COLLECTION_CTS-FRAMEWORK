@@ -13,7 +13,9 @@ public class AccountRepository {
 
     public AccountRepository() {
 
-        accountMap.put("1001001001",new Account("1001001001", new BigDecimal("50000"),AccountStatus.ACTIVE, "Hyderabad", "SBIN0001234"));
+        accountMap.put("1001001001",
+        		new Account("1001001001", new BigDecimal("50000"),
+        				AccountStatus.ACTIVE, "Hyderabad", "SBIN0001234"));
 
         accountMap.put("1001001002",
                 new Account("1001001002", new BigDecimal("75000"),
